@@ -1,9 +1,9 @@
 import express from "express"
-import { userMiddleware } from "../middlewares/userMiddleware"
-import { hashModel } from "../models/hash.model"
-import { ramdom } from "../utils"
-import { contentModel } from "../models/content.model"
-import { userModel } from "../models/user.model"
+import { userMiddleware } from "../middlewares/userMiddleware.js"
+import { hashModel } from "../models/hash.model.js"
+import { ramdom } from "../utils.js"
+import { contentModel } from "../models/content.model.js"
+import { userModel } from "../models/user.model.js"
 
 
 export const shareRouter = express.Router()

@@ -2,14 +2,14 @@
 import express from "express"
 import cors from "cors"
 import dotenv from "dotenv"
-import { userRouter } from "./routes/user"
-import { contentRouter } from "./routes/content"
-import { shareRouter } from "./routes/sharebrain"
-import { dbConnection } from "./config"
-import { filterRouter } from "./routes/filter"
-import { userMiddleware } from "./middlewares/userMiddleware"
-import { userInfo } from "./routes/userInfo"
-import { LinkRouter } from "./routes/link"
+import { userRouter } from "./routes/user.js"
+import { contentRouter } from "./routes/content.js"
+import { shareRouter } from "./routes/sharebrain.js"
+import { dbConnection } from "./config/config.js"
+import { filterRouter } from "./routes/filter.js"
+import { userMiddleware } from "./middlewares/userMiddleware.js"
+import { userInfo } from "./routes/userInfo.js"
+import { LinkRouter } from "./routes/link.js"
 
 dotenv.config()
 
@@ -17,7 +17,10 @@ const app = express()
 const PORT = process.env.PORT || 3000
 const MONGODB_URL = process.env.MONGODB_URI as string
 
-console.log("port",process.env.PORT);
+console.log({port:process.env.PORT,
+ MONGODB_URL : process.env.MONGODB_URI as string
+
+});
 
 // app.use((req, res, next) => {
 //   console.log("Incoming Request =>", {

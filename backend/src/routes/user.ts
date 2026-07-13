@@ -3,7 +3,7 @@ import bcrypt from "bcrypt"
 import dotenv from "dotenv"
 import jwt from "jsonwebtoken"
 import {z} from "zod"
-import { userModel } from "../models/user.model";
+import { userModel } from "../models/user.model.js";
 
 dotenv.config()
 

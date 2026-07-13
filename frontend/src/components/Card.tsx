@@ -17,11 +17,12 @@ title: string,
 link: string,
 type:"twitter" | "youtube",
 createdAt:string,
-tags : Tag[]
+tags : Tag[],
+onDelete: (id: string) => void;
 }
 
 
-export default function CardComponent({title, link, type, id, createdAt, tags}:CardProps) {
+export default function CardComponent({title, link, type, id, createdAt, tags, onDelete}:CardProps) {
 
   const navigate = useNavigate()
   
@@ -59,6 +60,7 @@ async function deleteData(){
     
     console.log(res.data.message);
    toast.success(res.data.message)
+   onDelete(id);
     if (res.data.success ) {
 
       if (res.data.content.type == "twitter") {

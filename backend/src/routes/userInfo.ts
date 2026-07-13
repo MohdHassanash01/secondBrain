@@ -1,8 +1,8 @@
 
 import express , {Request, Response} from "express"
-import { userModel } from "../models/user.model"
-import { contentModel } from "../models/content.model"
-import { LinksModel } from "../models/Links.model"
+import { userModel } from "../models/user.model.js"
+import { contentModel } from "../models/content.model.js"
+import { LinksModel } from "../models/Links.model.js"
 
 export const userInfo = express.Router()
 

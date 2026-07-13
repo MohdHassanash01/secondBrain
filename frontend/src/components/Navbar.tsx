@@ -2,6 +2,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { UseLogin } from "../Context/LoginContext";
 import { ModeToggle } from "./mode-toggle";
 import { Button } from "./ui/button";
+import { toast } from "react-toastify";
 
 
 export default function Navbar() {
@@ -32,7 +33,8 @@ export default function Navbar() {
  {  isLoggedIn ? <Button
         onClick={() => {
         logout()
-        navigate("/")
+        toast.success("Logged out successfully");
+  setTimeout(() => navigate("/"), 800);
       }}
         className="bg-gradient-to-r from-orange-400 to-orange-600 py-2 px-3 rounded-md text-md text-white cursor-pointer">
           Logout

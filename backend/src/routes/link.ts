@@ -1,7 +1,7 @@
 import express, {Request, Response} from "express"
 
-import { userMiddleware } from "../middlewares/userMiddleware"
-import { LinksModel } from "../models/Links.model";
+import { userMiddleware } from "../middlewares/userMiddleware.js"
+import { LinksModel } from "../models/Links.model.js";
 
 
 export const LinkRouter = express.Router()

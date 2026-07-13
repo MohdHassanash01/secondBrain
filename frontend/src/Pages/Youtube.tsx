@@ -35,16 +35,18 @@ function Youtube() {
       }
     })
 
-    // console.log("data :",res.data.content);
+    console.log(res.data);
+    
+    console.log("data :",res.data.contents);
    
-     const contents = res.data.content;
+     const contents = res.data.contents;
 
-       const normalized = contents.map((item:ContentItem ) => ({
-      ...item,
-      type: item.type.toLowerCase() 
-    }));
+    //    const normalized = contents.map((item:ContentItem ) => ({
+    //   ...item,
+    //   type: item.type.toLowerCase() 
+    // }));
 
-    setData(normalized);
+    setData(contents);
     setLoading(false)
 
     } catch (error) {
@@ -55,7 +57,15 @@ function Youtube() {
   
   }
 
+
+  const handleDelete = (id: string) => {
+    setData(prev => prev.filter(item => item._id !== id));
+};
+
+
   useEffect(() => {
+    console.log("mount");
+    
     fetData()
   },[])
 
@@ -82,7 +92,8 @@ function Youtube() {
         createdAt: item.createdAt,
         tags:item.tags
       }
-      return <CardComponent key={index} {...cardProps} />
+      return <CardComponent key={index} {...cardProps}
+      onDelete={handleDelete} />
     })
     
     }

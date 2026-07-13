@@ -1,7 +1,7 @@
 
 import  express,{Request,Response}  from "express";
-import { userMiddleware } from "../middlewares/userMiddleware";
-import { contentModel } from "../models/content.model";
+import { userMiddleware } from "../middlewares/userMiddleware.js";
+import { contentModel } from "../models/content.model.js";
 
 export const filterRouter = express.Router()
 

@@ -1,6 +1,6 @@
 
 
-import mongoose, { Mongoose }  from "mongoose";
+import mongoose  from "mongoose";
 
 enum contentTypes {
     Youtube = "youtube",
@@ -32,6 +32,16 @@ const contentSchema = new mongoose.Schema({
         ref: "user",
         required: true,
         index: true
+    },
+
+       reminderAt: {
+      type: Date,
+      default: null
+    },
+
+    reminderSent: {
+      type: Boolean,
+      default: false,
     },
 
 }, {

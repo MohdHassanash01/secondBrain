@@ -29,6 +29,7 @@ import SharePage from './Pages/SharePage';
 import Navbar from './components/Navbar';
 import Home from './components/Home';
 import ProtectedRoute from './lib/ProtectedRoute';
+import ScrollToTop from './components/ScrollToTop';
 
 
 
@@ -38,6 +39,9 @@ function App() {
   return (
     <>
     <BrowserRouter> 
+
+    <ScrollToTop/>
+    
     <Routes>
 
 <Route  path="/signin" element={<Signin/>}/>

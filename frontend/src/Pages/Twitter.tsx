@@ -34,7 +34,9 @@ async function fetData() {
       headers: { token }
     });
 
-    const contents = res.data.content;
+    console.log(res);
+    
+    const contents = res.data.contents;
 
     const normalized = contents.map((item: ContentItem) => ({
       ...item,
@@ -48,6 +50,11 @@ async function fetData() {
     setLoading(false);
   }
 }
+
+
+  const handleDelete = (id: string) => {
+    setData(prev => prev.filter(item => item._id !== id));
+};
 
 
   useEffect(() => {
@@ -79,7 +86,10 @@ async function fetData() {
         createdAt: item.createdAt,
         tags:item.tags
       }
-      return <CardComponent key={index} {...cardProps} />
+      return <CardComponent 
+      key={index} 
+      {...cardProps}
+      onDelete={handleDelete} />
     })
     
     }

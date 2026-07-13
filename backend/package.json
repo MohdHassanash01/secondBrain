@@ -3,22 +3,29 @@
   "version": "1.0.0",
   "description": "",
   "main": "index.js",
-   "scripts": {
+  "scripts": {
     "build": "tsc -b",
     "start": "node dist/index.js",
-    "dev": "nodemon --watch src --ext ts --exec \"npm run build && node dist/index.js\""
+    "worker" : "node dist/workers/email.worker.js",
+
+    "dev": "nodemon --watch src --ext ts --exec \"npm run build && node dist/index.js\"",
+    
+        "dev:worker": "nodemon --watch src --exec \"npm run build && node dist/workers/email.worker.js\""
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "dependencies": {
     "bcrypt": "^6.0.0",
+    "bullmq": "^5.80.1",
     "cors": "^2.8.5",
     "dotenv": "^16.6.0",
     "express": "^5.1.0",
+    "ioredis": "^5.10.1",
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.16.1",
+    "nodemailer": "^9.0.3",
     "typescript": "^5.8.3",
     "zod": "^3.25.67"
   },
@@ -30,6 +37,7 @@
     "@types/jsonwebtoken": "^9.0.10",
     "@types/mongoose": "^5.11.96",
     "@types/node": "^24.0.6",
+    "@types/nodemailer": "^8.0.1",
     "nodemon": "^3.1.10",
     "ts-node": "^10.9.2",
     "ts-node-dev": "^2.0.0"

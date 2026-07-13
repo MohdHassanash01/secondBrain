@@ -16,20 +16,20 @@ function AddContent() {
 
     const navigate = useNavigate()
     const [type, setType] = useState("")
-
+const [enableReminder, setEnableReminder] = useState(false);
     const titleRef = useRef<HTMLInputElement>(null)
 
      const LinkRef = useRef<HTMLInputElement>(null)
-
+const reminderRef = useRef<HTMLInputElement>(null);
       const TagsRef = useRef<HTMLInputElement>(null)
-
+    const [isLoading, setIsLoading] = useState<boolean>(false);
       const [error,setError] = useState("")
       const [success, setSuccess] = useState("")
 
      async function handleSubmit(){
 
       // console.log(type);
-      
+      setIsLoading(true);
         if (type !== "youtube" && type !== "twitter") {
             setError("content type must required")
             return
@@ -38,12 +38,16 @@ function AddContent() {
         const title = titleRef.current?.value
         const link = LinkRef.current?.value
         const tags = TagsRef.current?.value
+        const reminderAt = reminderRef.current?.value;
 
         const data = {
             title,
             link,
             tags,
-            type
+            type,
+            reminderAt : enableReminder
+        ? reminderAt
+        : undefined
         }
 
         console.log(data);
@@ -66,8 +70,8 @@ function AddContent() {
          setSuccess(res.data.message)
           toast.success(res.data.message)
 
-       if(res.statusText == "OK"){
-       if (res.data.content,type === "youtube") {
+       if(res.data.success){
+       if (res.data.content.type === "youtube") {
         navigate("/youtube")
        }else{
         navigate("/twitter")
@@ -75,22 +79,21 @@ function AddContent() {
        }
 
       } catch (error) {
-             if (axios.isAxiosError(error)) {
-
+      
+        if (axios.isAxiosError(error)) {
     console.log(error.response?.data);
-    
-
         setError( error.response?.data.error );
       }
-      }
-       
-
+      }finally {
+      setIsLoading(false);
+    }
+      
 
       }
 
   return (
     <div className="flex justify-center ">
-       <Card className="w-full max-w-lg mt-20 p-10 relative mb-30">
+       <Card className="w-full max-w-lg mt-10 p-10 relative mb-30">
 
         <span
         onClick={() => navigate("/")}
@@ -111,6 +114,7 @@ function AddContent() {
         )}
 
           <div className="flex flex-col gap-8">
+
             <div className="grid gap-2">
               <Label htmlFor="title">Enter Title :</Label>
               <Input
@@ -140,9 +144,23 @@ function AddContent() {
               placeholder="enter your link" required />
             </div>
 
-            
+          
 
-<CardContent  className="flex gap-2 justify-center items-center ">
+           <div className="grid gap-2">
+              <div className="flex items-center">
+                <Label htmlFor="link">Enter Tags *</Label>
+              
+              </div>
+              <Input 
+               onChange={() => setError("")}
+              ref={TagsRef}
+             autoComplete="off"
+              name="link"
+              id="link" type="text" 
+              placeholder="enter your Tags" required />
+            </div>
+
+            <CardContent  className="flex gap-2 justify-center items-center ">
     <h1>Content Type :  </h1>
 
     <Select onValueChange={(value) => setType(value)}>
@@ -168,28 +186,41 @@ function AddContent() {
 
  
 
-</CardContent>
+          </CardContent>
 
-       <div className="grid gap-2">
-              <div className="flex items-center">
-                <Label htmlFor="link">Enter Tags *</Label>
-              
-              </div>
-              <Input 
-               onChange={() => setError("")}
-              ref={TagsRef}
-             autoComplete="off"
-              name="link"
-              id="link" type="text" 
-              placeholder="enter your Tags" required />
-            </div>
+<div className="flex gap-2 justify-center items-center">
+
+    <input
+    type="checkbox"
+    checked={enableReminder}
+    onChange={(e) => setEnableReminder(e.target.checked)}
+    id="checkbox"
+/>
+
+<label htmlFor="checkbox">Send me an email reminder</label>
+
+</div>
+  
+ { enableReminder &&   (<div className="grid gap-2">
+  <Label htmlFor="reminderAt">Reminder Time</Label>
+
+  <Input
+    ref={reminderRef}
+    id="reminderAt"
+    type="datetime-local"
+    required
+    min={new Date().toISOString().slice(0,16)}
+  />
+</div>)  }
+
+
 
           </div>
 
              <button
              onClick={handleSubmit}
              className="w-full bg-gradient-to-r from-orange-400 to-orange-600 hover:text-white py-1 hover:bg-amber-600 rounded-md cursor-pointer">
-        Submit
+         {isLoading ? "creating...." : "Submit"}
         </button>
 
  </Card>

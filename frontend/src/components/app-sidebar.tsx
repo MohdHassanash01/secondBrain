@@ -19,6 +19,7 @@ import {
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "./ui/dropdown-menu"
 import { useState } from "react"
 import { UseLogin } from "../Context/LoginContext"
+import { toast } from "react-toastify"
 
 
 
@@ -148,7 +149,9 @@ const items = [
     <DropdownMenuItem 
      onClick={() => {
         logout()
-        navigate("/")
+            toast.success("Logged out successfully");
+        setTimeout(() => navigate("/"), 800);
+
       }}
     >
     Sign out
