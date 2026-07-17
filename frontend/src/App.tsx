@@ -99,9 +99,7 @@ function App() {
  } />
 
  <Route path="/share/:shareLink" element={
-  <ProtectedRoute>
     <SharePage />
-  </ProtectedRoute>
   } />
 
 

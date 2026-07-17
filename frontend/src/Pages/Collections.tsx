@@ -64,6 +64,9 @@ const [loading, setLoading] = useState(false)
 
   }
 
+    const handleDelete = (id: string) => {
+    setData(prev => prev.filter(item => item._id !== id));
+};
 
 
   useEffect(() => {
@@ -94,7 +97,7 @@ data
       createdAt: item.createdAt,
       tags:item.tags
     }
-    return <CardComponent key={index} {...cardProps} />
+    return <CardComponent key={index} {...cardProps} onDelete={handleDelete} />
   })
   
   }
@@ -112,7 +115,7 @@ data
       createdAt: item.createdAt,
       tags:item.tags
     }
-     return <CardComponent key={index} {...cardProps} />
+     return <CardComponent key={index} {...cardProps} onDelete={handleDelete} />
 })}
 
 

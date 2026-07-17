@@ -22,7 +22,24 @@ async function clearUserCache(userId: string) {
 contentRouter.post("/",userMiddleware,async function(req,res){
     const { title, link, type, tags, reminderAt } = req.body
 
-    console.log({ title, link, type, tags, reminderAt });
+    // console.log({ title, link, type, tags, reminderAt });
+
+     const youtubePattern = /(youtube\.com|youtu\.be)/i;
+    const twitterPattern = /(twitter\.com|x\.com)/i;
+
+    if (type === "youtube" && !youtubePattern.test(link)) {
+        return res.status(400).send({
+            success: false,
+            message: "Invalid link: does not match Youtube content type"
+        });
+    }
+
+    if (type === "twitter" && !twitterPattern.test(link)) {
+        return res.status(400).send({
+            success: false,
+            message: "Invalid link: does not match Twitter content type"
+        });
+    }
     
 
     try {
@@ -35,7 +52,7 @@ contentRouter.post("/",userMiddleware,async function(req,res){
             reminderAt
         })
 
-        console.log("tagss : ",tags);
+        // console.log("tagss : ",tags);
         
            if (typeof tags === "string" && tags.trim() !== "") {
             let tag = await TagModel.findOne({ title: tags });
@@ -111,10 +128,10 @@ contentRouter.get("/allData",userMiddleware,async function(req,res){
         // Check Redis first
         const cachedData = await connection.get(cacheKey);
 
-        console.log(cachedData);
+        // console.log(cachedData);
         
         if (cachedData) {
-            console.log("✅ Cache Hit");
+            // console.log("✅ Cache Hit");
 
             return res.status(200).json({
                 source: "redis",
@@ -122,7 +139,7 @@ contentRouter.get("/allData",userMiddleware,async function(req,res){
             });
         }
 
-        console.log("❌ Cache Miss");
+        // console.log("❌ Cache Miss");
 
         // fetch from mongoDB
 
@@ -170,7 +187,7 @@ contentRouter.get("/allData",userMiddleware,async function(req,res){
 
 contentRouter.delete("/:id",userMiddleware,async function(req,res){
 
-    console.log("request recivied");
+    // console.log("request recivied");
     
      const id = req.params.id 
     try {
@@ -258,9 +275,6 @@ contentRouter.patch("/:id",userMiddleware,async function(req,res){
 
 
 contentRouter.get("/type/:type",userMiddleware,async function(req,res){
-
-    console.log("res get type : ", req.url);
-    console.log("request recivied");
     
     
      const type = req.params.type as string
@@ -289,7 +303,7 @@ if (!allowedTypes.includes(type)) {
 
 if (cached) {
 
-    console.log("✅ Cache Hit");
+    // console.log("✅ Cache Hit");
 
     return res.status(200).json({
         hello: "hassan",
@@ -298,7 +312,7 @@ if (cached) {
     });
 
 }
-    console.log("❌ Cache Miss");
+    // console.log("❌ Cache Miss");
 
         // Fetch from MongoDB
     const contents = await contentModel.find({
@@ -325,7 +339,7 @@ if (cached) {
     300
      );
 
-  console.log("💾 Cached in Redis");
+//   console.log("💾 Cached in Redis");
 
        return res.status(200).send({
         test: "123234545",

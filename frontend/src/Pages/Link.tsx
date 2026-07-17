@@ -28,7 +28,7 @@ const [loading, setLoading] = useState(false)
 
 const [data, setData] = useState<ContentItem[]>([])
     
-console.log(data)
+// console.log(data)
 
   async function fetData(){
 
@@ -66,7 +66,7 @@ console.log(data)
 
 <div className="flex justify-end">
     <Link to="/add-link" className="flex ">
-    <h3 className="text-lg font-bold bg-gradient-to-r from-orange-400 to-orange-800 bg-clip-text text-transparent border-1 px-2 py-1 rounded-lg hover:border-orange-400">Add Links</h3>
+    <h3 className="text-lg font-bold bg-gradient-to-r from-orange-400 to-orange-800 bg-clip-text text-transparent border-1 px-2 py-1 rounded-lg hover:border-orange-400 border-stone-500">Add Links</h3>
     </Link>
 </div>
 
@@ -133,7 +133,7 @@ function LinkCardComponent({title1, title2, link, type, id, createdAt}:CardProps
 
     // console.log(res);
     
-    console.log(res.data.message);
+    // console.log(res.data.message);
    toast.success(res.data.message)
     if (res.data.success ) {
      navigate("/links")

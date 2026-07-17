@@ -49,8 +49,8 @@ const worker = new Worker(
   });
 
 
- console.log(info) 
-  console.log(info.messageId);
+//  console.log(info) 
+//   console.log(info.messageId);
 
 
 await contentModel.findByIdAndUpdate(videoId, {

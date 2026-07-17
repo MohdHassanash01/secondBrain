@@ -17,10 +17,10 @@ const app = express()
 const PORT = process.env.PORT || 3000
 const MONGODB_URL = process.env.MONGODB_URI as string
 
-console.log({port:process.env.PORT,
- MONGODB_URL : process.env.MONGODB_URI as string
+// console.log({port:process.env.PORT,
+//  MONGODB_URL : process.env.MONGODB_URI as string
 
-});
+// });
 
 // app.use((req, res, next) => {
 //   console.log("Incoming Request =>", {

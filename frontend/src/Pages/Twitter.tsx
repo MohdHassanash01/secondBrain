@@ -23,7 +23,7 @@ function Twitter() {
     
      const [loading, setLoading] = useState(false)
 
-console.log(data)
+// console.log(data)
 
 async function fetData() {
   const token = localStorage.getItem("token");
@@ -34,7 +34,7 @@ async function fetData() {
       headers: { token }
     });
 
-    console.log(res);
+    // console.log(res);
     
     const contents = res.data.contents;
 

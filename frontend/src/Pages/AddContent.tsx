@@ -16,15 +16,30 @@ function AddContent() {
 
     const navigate = useNavigate()
     const [type, setType] = useState("")
-const [enableReminder, setEnableReminder] = useState(false);
+
+    const [enableReminder, setEnableReminder] = useState(false);
     const titleRef = useRef<HTMLInputElement>(null)
 
      const LinkRef = useRef<HTMLInputElement>(null)
 const reminderRef = useRef<HTMLInputElement>(null);
-      const TagsRef = useRef<HTMLInputElement>(null)
+    const TagsRef = useRef<HTMLInputElement>(null)
     const [isLoading, setIsLoading] = useState<boolean>(false);
       const [error,setError] = useState("")
       const [success, setSuccess] = useState("")
+
+
+  function isValidLinkForType(link: string, type: string): boolean {
+
+  const youtubePattern = /(youtube\.com|youtu\.be)/i;
+  const twitterPattern = /(twitter\.com|x\.com)/i;
+
+  if (type === "youtube") return youtubePattern.test(link);
+  if (type === "twitter") return twitterPattern.test(link);
+  return false;
+
+}
+
+
 
      async function handleSubmit(){
 
@@ -40,6 +55,12 @@ const reminderRef = useRef<HTMLInputElement>(null);
         const tags = TagsRef.current?.value
         const reminderAt = reminderRef.current?.value;
 
+          if (link && !isValidLinkForType(link, type)) {
+      setError(`Link doesn't match selected type. Please enter a valid ${type} link.`);
+      setIsLoading(false);
+      return;
+  }
+
         const data = {
             title,
             link,
@@ -50,7 +71,7 @@ const reminderRef = useRef<HTMLInputElement>(null);
         : undefined
         }
 
-        console.log(data);
+        // console.log(data);
         
 
       try {
@@ -66,7 +87,7 @@ const reminderRef = useRef<HTMLInputElement>(null);
             }
          )
 
-         console.log(res);
+        //  console.log(res);
          setSuccess(res.data.message)
           toast.success(res.data.message)
 
@@ -81,7 +102,7 @@ const reminderRef = useRef<HTMLInputElement>(null);
       } catch (error) {
       
         if (axios.isAxiosError(error)) {
-    console.log(error.response?.data);
+    // console.log(error.response?.data);
         setError( error.response?.data.error );
       }
       }finally {
@@ -90,6 +111,8 @@ const reminderRef = useRef<HTMLInputElement>(null);
       
 
       }
+
+ 
 
   return (
     <div className="flex justify-center ">
@@ -188,7 +211,7 @@ const reminderRef = useRef<HTMLInputElement>(null);
 
           </CardContent>
 
-<div className="flex gap-2 justify-center items-center">
+{type === "youtube" && <div className="flex gap-2 justify-center items-center">
 
     <input
     type="checkbox"
@@ -199,9 +222,9 @@ const reminderRef = useRef<HTMLInputElement>(null);
 
 <label htmlFor="checkbox">Send me an email reminder</label>
 
-</div>
+</div>}
   
- { enableReminder &&   (<div className="grid gap-2">
+ { type === "youtube" && enableReminder &&   (<div className="grid gap-2">
   <Label htmlFor="reminderAt">Reminder Time</Label>
 
   <Input

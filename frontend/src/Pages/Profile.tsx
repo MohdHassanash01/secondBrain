@@ -48,7 +48,7 @@ setData(res.data.ProfileContent)
   },[])
 
 
-console.log("data : ",data);
+// console.log("data : ",data);
 
   return (
       <div className="flex justify-center  min-h-screen mt-20">

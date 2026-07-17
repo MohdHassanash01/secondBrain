@@ -56,9 +56,9 @@ async function deleteData(){
       }
     })
 
-    console.log(res);
+    // console.log(res);
     
-    console.log(res.data.message);
+    // console.log(res.data.message);
    toast.success(res.data.message)
    onDelete(id);
     if (res.data.success ) {

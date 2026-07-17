@@ -10,8 +10,7 @@ export const userInfo = express.Router()
 userInfo.get("/", async function(req:Request,res:
     Response){
 
-        console.log(req.url);
-        
+     
         //@ts-ignore
         const userid =  req.userId
 

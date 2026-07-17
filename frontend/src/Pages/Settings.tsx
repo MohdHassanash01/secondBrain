@@ -6,6 +6,8 @@ import { Link2Icon } from "lucide-react";
 
 const API_URL = import.meta.env.VITE_BACKEND_API_URL
 
+// console.log(API_URL);
+
 
 function Settings() {
 
@@ -13,7 +15,7 @@ function Settings() {
 
     const [data, setdata] = useState("private")
 
-    console.log(data);
+    // console.log(data);
 
     async function handleShare(){
 
@@ -27,7 +29,7 @@ function Settings() {
             }
         })
 
-        console.log(res.data);
+        // console.log(res.data);
         // toast.success(res.data.message)
         setShareLink(res.data.link)
     }
@@ -36,7 +38,7 @@ function Settings() {
 
         const token = localStorage.getItem("token")
 
-        const res = await axios.post(`${API_URL}/brain/share`,{
+         await axios.post(`${API_URL}/brain/share`,{
             share:false
         },{
             headers:{
@@ -44,7 +46,7 @@ function Settings() {
             }
         })
 
-      console.log(res);
+      // console.log(res);
       
     } 
     

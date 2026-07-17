@@ -18,8 +18,6 @@ if (!JWT_SECRET_USER) {
 
 
 userRouter.post("/signup", async function(req,res){
-
-    console.log(req);
     
 
     const requiredBody = z.object({
@@ -62,7 +60,7 @@ userRouter.post("/signup", async function(req,res){
 
     const {email, password} = result.data
 
-    console.log(result.data);
+    // console.log(result.data);
     
     try {
 
@@ -104,7 +102,7 @@ const token = jwt.sign({ id: user._id.toString() }, JWT_SECRET_USER as string, {
         
     } catch (error:any) {
         
-        console.error(error);  // Log the error for debugging
+        // console.error(error);  // Log the error for debugging
 
        res.status(500).send({
         error:`Internal server error `,
@@ -120,7 +118,7 @@ const token = jwt.sign({ id: user._id.toString() }, JWT_SECRET_USER as string, {
 
 userRouter.post("/signin", async function(req,res){
   
-    console.log(req.method, req.url);
+    // console.log(req.method, req.url);
     
 
     const requiredBody = z.object({
@@ -196,7 +194,7 @@ userRouter.post("/signin", async function(req,res){
         
     } catch (error:any) {
         
-        console.error(error);  // Log the error for debugging
+        // console.error(error);  // Log the error for debugging
 
        res.status(500).send({
         error:`Internal server error `,

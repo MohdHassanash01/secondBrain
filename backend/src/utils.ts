@@ -8,7 +8,7 @@ export function ramdom(len:number){
         ans += options[Math.floor((Math.random() * length))]
         
     }
-console.log(ans);
+// console.log(ans);
 
     return ans
 }

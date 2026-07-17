@@ -10,7 +10,7 @@ export const LinkRouter = express.Router()
 LinkRouter.post("/",userMiddleware,async function(req,res){
     const { title1, title2, link, type } = req.body
 
-console.log(req.body);
+// console.log(req.body);
 
 
     try {
@@ -23,7 +23,7 @@ console.log(req.body);
             userId: req.userId,
         })
 
-console.log(createLink);
+// console.log(createLink);
 
    
         if (createLink) {
@@ -48,9 +48,9 @@ console.log(createLink);
 
 LinkRouter.get("/all",userMiddleware,async function(req,res){
 
-    console.log(req.url);
-    //@ts-ignore
-    console.log(req.userId);
+    // console.log(req.url);
+     //@ts-ignore
+    // console.log(req.userId);
     
     try {
         const Link = await LinksModel.find({
@@ -58,7 +58,7 @@ LinkRouter.get("/all",userMiddleware,async function(req,res){
             userId: req.userId
         }).populate("userId")
 
-        console.log(Link);
+        // console.log(Link);
         
 
         if (Link && Link.length > 0) {

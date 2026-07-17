@@ -45,7 +45,7 @@ export default function SharePage() {
 
   if (!data) return <div className="text-center mt-10 text-lg">Loading shared content...</div>;
 
-  console.log(data);
+  // console.log(data);
   
 
   return (

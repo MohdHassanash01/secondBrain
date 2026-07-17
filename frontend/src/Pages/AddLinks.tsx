@@ -45,7 +45,7 @@ function AddLinks() {
             type
         }
 
-        console.log(data);
+        // console.log(data);
         
 
       try {
@@ -61,7 +61,7 @@ function AddLinks() {
             }
          )
 
-         console.log(res);
+        //  console.log(res);
          setSuccess(res.data.message)
           toast.success(res.data.message)
 
@@ -72,7 +72,7 @@ function AddLinks() {
       } catch (error) {
              if (axios.isAxiosError(error)) {
 
-    console.log(error.response?.data);
+    // console.log(error.response?.data);
     
 
         setError( error.response?.data.error );

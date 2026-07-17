@@ -8,10 +8,13 @@ import { userModel } from "../models/user.model.js"
 
 export const shareRouter = express.Router()
 
+const FRONTEND_URL = process.env.FRONTEND_URL 
+
+
 shareRouter.post("/share",userMiddleware,async function(req, res){
 
     const share = req.body.share
-    console.log(share);
+    // console.log(share);
     
 try {
         if (share) {
@@ -21,13 +24,13 @@ try {
             userid: req.userId
         })
 
-        console.log("existingLink :",existingLink);
+        // console.log("existingLink :",existingLink);
         
 
         if (existingLink) {
             res.json({
                 message:"share is enabled",
-                link: `http://localhost:5173/share/${existingLink.hash}`
+                link: `${FRONTEND_URL}/share/${existingLink.hash}`
             })
 
             return
@@ -43,7 +46,7 @@ try {
 
         res.json({
          message:"share is enabled",   
-         link:`https://secondbrain-1-mbt9.onrender.com/share/${link.hash}`
+         link:`${FRONTEND_URL}/share/${link.hash}`
         
          })
     
@@ -72,12 +75,10 @@ try {
 
 
 
-
-
 shareRouter.get("/share/:shareLink",async function(req, res){
       
     const hash = req.params.shareLink 
-    console.log(hash);
+    // console.log(hash);
     
 try {
     

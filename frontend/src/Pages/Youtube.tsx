@@ -35,9 +35,9 @@ function Youtube() {
       }
     })
 
-    console.log(res.data);
+    // console.log(res.data);
     
-    console.log("data :",res.data.contents);
+    // console.log("data :",res.data.contents);
    
      const contents = res.data.contents;
 
@@ -64,7 +64,7 @@ function Youtube() {
 
 
   useEffect(() => {
-    console.log("mount");
+    // console.log("mount");
     
     fetData()
   },[])
