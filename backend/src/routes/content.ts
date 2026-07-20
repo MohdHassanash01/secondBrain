@@ -20,6 +20,9 @@ async function clearUserCache(userId: string) {
 
 
 contentRouter.post("/",userMiddleware,async function(req,res){
+
+    console.log(req.method);
+    
     const { title, link, type, tags, reminderAt } = req.body
 
     // console.log({ title, link, type, tags, reminderAt });
@@ -77,6 +80,9 @@ if (!user) {
 
  const delay = new Date(reminderAt).getTime() - Date.now();
 
+  console.log("Delay calculated (ms):", delay, "| Delay in minutes:", delay / 60000)  // ✅ NAYA - 3
+
+
 await emailQueue.add(EMAIL_QUEUE, {
     videoId: content._id.toString(),
     email: user.email,
@@ -85,6 +91,8 @@ await emailQueue.add(EMAIL_QUEUE, {
 }, {
     delay
 });
+
+console.log("Job added to queue successfully!")
 
         }
    

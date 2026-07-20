@@ -118,7 +118,7 @@ const token = jwt.sign({ id: user._id.toString() }, JWT_SECRET_USER as string, {
 
 userRouter.post("/signin", async function(req,res){
   
-    // console.log(req.method, req.url);
+    console.log(req.method, req.url);
     
 
     const requiredBody = z.object({

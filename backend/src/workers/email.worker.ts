@@ -15,6 +15,7 @@ dbConnection(process.env.MONGODB_URI as string);
 const worker = new Worker(
   EMAIL_QUEUE,
   async (job) => {
+
     console.log("Processing Job", job.id);
 
     const { email, title, link, videoId } = job.data;
@@ -49,16 +50,21 @@ const worker = new Worker(
   });
 
 
-//  console.log(info) 
-//   console.log(info.messageId);
+ console.log(info) 
+  console.log(info.messageId);
 
 
 await contentModel.findByIdAndUpdate(videoId, {
   reminderSent: true,
 });
 
-    } catch (error) {
+    } catch (error:any) {
         console.error("Error while sending mail:", error);
+
+         console.error("Error while sending mail:", error.message);
+
+    console.error("Full error:", JSON.stringify(error, null, 2));
+    console.error("Stack:", error.stack);
     }
 
     

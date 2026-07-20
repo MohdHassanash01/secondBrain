@@ -55,6 +55,8 @@ const reminderRef = useRef<HTMLInputElement>(null);
         const tags = TagsRef.current?.value
         const reminderAt = reminderRef.current?.value;
 
+        const reminderISO = reminderAt ? new Date(reminderAt).toISOString() : undefined;
+
           if (link && !isValidLinkForType(link, type)) {
       setError(`Link doesn't match selected type. Please enter a valid ${type} link.`);
       setIsLoading(false);
@@ -66,9 +68,7 @@ const reminderRef = useRef<HTMLInputElement>(null);
             link,
             tags,
             type,
-            reminderAt : enableReminder
-        ? reminderAt
-        : undefined
+            reminderAt : enableReminder ? reminderISO : undefined
         }
 
         // console.log(data);

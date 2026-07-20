@@ -17,6 +17,12 @@ const app = express()
 const PORT = process.env.PORT || 3000
 const MONGODB_URL = process.env.MONGODB_URI as string
 
+import path, { dirname } from "path"
+import { fileURLToPath } from "url"
+
+const __filename = fileURLToPath(import.meta.url)
+const __dirname = path.dirname(__filename)
+
 // console.log({port:process.env.PORT,
 //  MONGODB_URL : process.env.MONGODB_URI as string
 
@@ -33,13 +39,13 @@ const MONGODB_URL = process.env.MONGODB_URI as string
 // });
 
 app.use(cors({
-  origin: "*", // or use your Vercel frontend URL
+  origin: "*", 
   credentials: true
 }))
 
 app.use(express.json())
 app.use(express.urlencoded({extended: true}))
-
+app.use(express.static(path.join(__dirname,"public")))
 
 app.use("/api/v1",userRouter)
 
@@ -52,6 +58,13 @@ app.use("/api/v1/links", userMiddleware ,LinkRouter)
 app.use("/api/v1/brain", shareRouter)
 
 app.use("/api/v1/filter",userMiddleware,filterRouter)
+
+console.log(__dirname);
+
+
+app.get("/*splat", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"))
+})
 
 
 app.listen(PORT, function(){
