@@ -4,14 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "build": "tsc -b && cp -r src/public dist/public",
-    "start": "node dist/index.js",
-    "worker" : "node dist/workers/email.worker.js",
-
-    "dev": "nodemon --watch src --ext ts --exec \"npm run build && node dist/index.js\"",
-    
-        "dev:worker": "nodemon --watch src --exec \"npm run build && node dist/workers/email.worker.js\""
-  },
+  "build": "tsc -b",
+  "start": "node dist/index.js",
+  "worker": "node dist/workers/email.worker.js",
+  "dev": "nodemon --watch src --ext ts --exec \"npm run build && node dist/index.js\"",
+  "dev:worker": "nodemon --watch src --ext ts --exec \"npm run build && node dist/workers/email.worker.js\""
+},
   "keywords": [],
   "author": "",
   "license": "ISC",

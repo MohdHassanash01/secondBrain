@@ -1,7 +1,5 @@
-
-import { Worker} from "bullmq"
-
 import dotenv from "dotenv"
+import { Worker} from "bullmq"
 import { dbConnection } from "../config/config.js";
 import { EMAIL_QUEUE } from "../queues/email.queue.js";
 import { contentModel } from "../models/content.model.js";
