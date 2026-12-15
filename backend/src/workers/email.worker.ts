@@ -9,15 +9,16 @@ import { connection } from "../config/redis.js";
 
 import http from "http";
 
-const PORT = process.env.WORKER_PORT;
-// console.log(PORT);
+const PORT = Number(
+  process.env.RENDER ? process.env.PORT : process.env.WORKER_PORT
+) || 8080;
 
 http
   .createServer((req, res) => {
     res.writeHead(200);
     res.end("worker alive");
   })
-  .listen(PORT, () => console.log(`Health server on ${PORT} for backgroud worker`));
+  .listen(PORT,"0.0.0.0",() => console.log(`Health server on ${PORT} for backgroud worker`));
 
 
 dbConnection(process.env.MONGODB_URI as string);
