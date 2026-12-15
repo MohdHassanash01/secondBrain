@@ -6,6 +6,16 @@ import { contentModel } from "../models/content.model.js";
 import { transporter } from "../config/nodemailer.js";
 import { connection } from "../config/redis.js";
 
+import http from "http";
+
+const PORT = 9090;
+http
+  .createServer((req, res) => {
+    res.writeHead(200);
+    res.end("worker alive");
+  })
+  .listen(PORT, () => console.log(`Health server on ${PORT} for backgroud worker`));
+
 dotenv.config()
 
 dbConnection(process.env.MONGODB_URI as string);
