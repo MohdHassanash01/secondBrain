@@ -1,4 +1,5 @@
 import dotenv from "dotenv"
+dotenv.config()
 import { Worker} from "bullmq"
 import { dbConnection } from "../config/config.js";
 import { EMAIL_QUEUE } from "../queues/email.queue.js";
@@ -8,7 +9,9 @@ import { connection } from "../config/redis.js";
 
 import http from "http";
 
-const PORT = 9090;
+const PORT = process.env.WORKER_PORT;
+// console.log(PORT);
+
 http
   .createServer((req, res) => {
     res.writeHead(200);
@@ -16,7 +19,6 @@ http
   })
   .listen(PORT, () => console.log(`Health server on ${PORT} for backgroud worker`));
 
-dotenv.config()
 
 dbConnection(process.env.MONGODB_URI as string);
 
